@@ -1,0 +1,102 @@
+/* Moonpetal Garden — moonlit palette, beds as the hero. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #101a13;
+  color: #e8f2e4;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-size: 14px;
+}
+#app { width: 1280px; margin: 0 auto; padding: 8px 12px 4px; }
+header {
+  display: flex; align-items: center; gap: 14px;
+  background: #1d2f22; border: 1px solid #3a5a40; border-radius: 10px;
+  padding: 7px 14px; margin-bottom: 8px;
+}
+.brand { font-size: 22px; font-weight: bold; color: #ffd76a; letter-spacing: 0.5px; }
+.brand::before { content: "\263D  "; color: #c9a7ff; }
+.stats { display: flex; gap: 16px; font-size: 16px; font-weight: bold; }
+#coinsLabel { color: #ffd76a; }
+.daybar {
+  flex: 1; height: 22px; position: relative;
+  background: #0e1a11; border: 1px solid #3a5a40; border-radius: 11px; overflow: hidden;
+}
+#dayFill { height: 100%; width: 0%; background: linear-gradient(90deg, #f7c948, #e07b39, #7b5ea7); }
+#timeLabel {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: bold; color: #fff; text-shadow: 0 1px 2px #000;
+}
+button {
+  background: #2e4a33; color: #e8f2e4; border: 1px solid #5a8a63;
+  border-radius: 8px; padding: 7px 12px; font-size: 14px; cursor: pointer;
+  font-family: inherit;
+}
+button:hover { background: #3a5f41; }
+button:disabled { opacity: 0.45; cursor: default; }
+main { display: flex; gap: 10px; }
+aside { width: 264px; flex: none; display: flex; flex-direction: column; gap: 8px; }
+section {
+  background: #1d2f22; border: 1px solid #3a5a40; border-radius: 10px; padding: 9px 11px;
+}
+h2 { margin: 0 0 6px; font-size: 14px; color: #ffd76a; text-transform: uppercase; letter-spacing: 1px; }
+.hint { font-size: 12px; color: #a9c4ab; margin: 8px 0 0; line-height: 1.45; }
+#gardenWrap { position: relative; flex: 1; }
+#garden {
+  display: block; width: 680px; height: 520px;
+  border: 1px solid #3a5a40; border-radius: 10px; background: #22331f;
+}
+#toast {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  background: rgba(16, 26, 19, 0.92); border: 1px solid #ffd76a; color: #ffd76a;
+  padding: 6px 14px; border-radius: 16px; font-weight: bold; font-size: 14px;
+  opacity: 0; transition: opacity 0.25s; pointer-events: none; white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+.toolrow, .seedrow, .harvestrow {
+  display: flex; align-items: center; gap: 7px;
+  padding: 5px 7px; border-radius: 8px; margin-bottom: 3px;
+  background: #16241a; border: 1px solid transparent; cursor: pointer;
+}
+.toolrow.selected, .seedrow.selected { border-color: #ffd76a; background: #2a4028; }
+.toolrow:hover, .seedrow:hover { background: #223626; }
+.dot { width: 16px; height: 16px; border-radius: 50%; flex: none; border: 1px solid rgba(255,255,255,0.35); }
+.toolrow .name, .seedrow .name { flex: 1; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toolrow .key, .seedrow .key {
+  font-size: 11px; color: #0e1a11; background: #ffd76a; border-radius: 4px;
+  padding: 1px 6px; font-weight: bold;
+}
+.seedrow .count { font-weight: bold; color: #c9a7ff; }
+.seedrow .buy {
+  padding: 2px 8px; font-size: 14px; font-weight: bold; background: #4a3a10; border-color: #a8842c; color: #ffd76a;
+}
+.seedrow .buy:disabled { opacity: 0.4; }
+.seedrow .price { font-size: 11px; color: #a9c4ab; white-space: nowrap; }
+.harvestrow { cursor: default; }
+.harvestrow .count { font-weight: bold; color: #ffd76a; }
+#sellBtn { width: 100%; margin-top: 6px; background: #4a3a10; border-color: #a8842c; color: #ffd76a; }
+#calendar { display: flex; flex-direction: column; gap: 6px; }
+.seasonrow {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px;
+  border-radius: 8px; background: #16241a; border: 1px solid transparent;
+}
+.seasonrow.current { border-color: #ffd76a; background: #2a4028; }
+.seasonrow .sname { width: 62px; font-weight: bold; }
+.seasonrow .dots { display: flex; gap: 3px; flex: 1; }
+.seasonrow .dotday {
+  width: 13px; height: 13px; border-radius: 50%;
+  background: #0e1a11; border: 1px solid #5a8a63;
+}
+.seasonrow .dotday.done { background: #7fb069; border-color: #7fb069; }
+.seasonrow .dotday.today { background: #ffd76a; border-color: #ffd76a; }
+.seasonrow .best { font-size: 11px; color: #a9c4ab; width: 74px; text-align: right; }
+#seasonHint { font-size: 12px; color: #a9c4ab; margin: 8px 0 0; line-height: 1.45; }
+.goalbar { height: 14px; background: #0e1a11; border: 1px solid #3a5a40; border-radius: 7px; overflow: hidden; }
+#goalFill { height: 100%; width: 0%; background: linear-gradient(90deg, #c9a7ff, #ffd76a); }
+#goalText { margin: 0 0 8px; font-size: 13px; line-height: 1.45; }
+#goalText.won { color: #ffd76a; font-weight: bold; }
+#log { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.5; max-height: 150px; overflow: hidden; }
+#log li { color: #cfe3cf; border-bottom: 1px solid #2a4028; padding: 3px 0; }
+#log li:first-child { color: #ffd76a; }
+footer {
+  margin-top: 8px; text-align: center; font-size: 12px; color: #8fae92;
+}

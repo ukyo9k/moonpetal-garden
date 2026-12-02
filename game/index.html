@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonpetal Garden — a moonlit gardening game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">Moonpetal Garden</div>
+    <div class="stats">
+      <span id="dayLabel">Day 1 &middot; Spring</span>
+      <span id="coinsLabel">30 coins</span>
+      <span id="earnedLabel">Earned 0</span>
+    </div>
+    <div class="daybar" title="Time of day"><div id="dayFill"></div><span id="timeLabel">Morning</span></div>
+    <button id="endDayBtn" type="button">End Day (N)</button>
+    <button id="muteBtn" type="button" title="Mute (M)">Sound on</button>
+  </header>
+  <main>
+    <aside id="left">
+      <section>
+        <h2>Tools</h2>
+        <div id="tools"></div>
+        <p class="hint">C watering can &middot; X shovel &middot; click a ripe crop to harvest it</p>
+      </section>
+      <section>
+        <h2>Seed Pouch</h2>
+        <div id="seeds"></div>
+        <p class="hint">Keys 1&ndash;5 pick a seed &middot; + buys one seed for coins</p>
+      </section>
+      <section>
+        <h2>Harvest Basket</h2>
+        <div id="harvest"></div>
+        <button id="sellBtn" type="button">Sell all harvest</button>
+      </section>
+    </aside>
+    <section id="gardenWrap">
+      <canvas id="garden" width="680" height="520"></canvas>
+      <div id="toast"></div>
+    </section>
+    <aside id="right">
+      <section>
+        <h2>Season Calendar</h2>
+        <div id="calendar"></div>
+        <p id="seasonHint"></p>
+      </section>
+      <section>
+        <h2>Harvest Festival</h2>
+        <p id="goalText">Earn 200 coins to win the Harvest Festival!</p>
+        <div class="goalbar"><div id="goalFill"></div></div>
+      </section>
+      <section>
+        <h2>Garden Notes</h2>
+        <ul id="log"></ul>
+      </section>
+    </aside>
+  </main>
+  <footer>Click a bed to plant, water or harvest &middot; ripe crops glow gold &middot; water every day or crops wilt after two dry days &middot; in-season crops grow faster and sell for more.</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
